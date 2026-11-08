@@ -9,6 +9,7 @@
 #Setup useful verbosity controls for messaging and shell command execution via qx:
 #see https://github.com/DSLeonard-coding/qx
 from dsleonard_qx import *  # noqa so linters won't move this # type: ignore
+import os
 
 #Names available
 #from  '{{cookiecutter.project_pkg}}'.core import *

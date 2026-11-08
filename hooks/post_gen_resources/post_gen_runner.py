@@ -8,6 +8,7 @@ import os
 import platform
 import textwrap
 import traceback
+import subprocess
 from datetime import datetime
 
 from pathlib import Path
@@ -147,7 +148,7 @@ def initialize_git_with_remote(uv_bin, host, repo_namespace, repo_name, overwrit
     except Exception as e:
         print(str(e).split("Traceback")[0].strip())
         remote_push_status = False
-        disclaimers.append(f"\n{' ' * 4} Mission Note: Unable to create or push to remote repo.\n"
+        disclaimers.append(f"\n{' ' * 4}Mission Note: Unable to create or push to remote repo.\n"
                            f"{' ' * 8}Your local repository is setup.\n"
                            f"{' ' * 8}You can manually setup your remote or review error messages above and try again.\n\n")
 
