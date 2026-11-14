@@ -27,7 +27,10 @@ uv tool install "git+ssh://git@{{ cookiecutter.repo }}/{{ cookiecutter.repo_name
 If want to use libraries provided by the application...
 {% endif %}
 ### Use in your custom library or app
-To use {{ cookiecutter.__repo_slug }} in a python program, cd to your working directory or project directory, if it's already a  project, and just do:
+If you don't have a project structure configured for your app use the [quick script](#use-in-a-quick-script) instructions below
+or launch a new project in a few seconds with [dsleonard-pylaunch](www.github.com/DSLeonard-coding/dsleonard-pylaunch)
+
+To use {{ cookiecutter.__repo_slug }} in your python app, cd to your working directory or project directory, if it's already a  project, and just do:
 ```bash
 uv add "{{ cookiecutter.__repo_slug }} @ git+https://{{ cookiecutter.repo }}/{{ cookiecutter.repo_namespace }}/{{ cookiecutter.__repo_slug }}.git" --refresh
 uv sync --refresh
@@ -36,6 +39,9 @@ uv run myscript.py    # optionally can skip sync and provide --refresh to uv run
 for private repos replace ```git+https://```   with ```git+ssh://git@``` to use ssh authentication.
 
 `--refresh` is important for bypassing your local cache and getting the latest versions of source dependencies.
+
+You will need to use uv as your package manager for your app going forward.  Pip simply does not support source dependencies properly and uv is better in many ways and more popular now for good reasons.
+
 
 ### Use in a quick script:
 The --script option will embed the dependencies to the top of your script, avoiding the need for a pyproject.toml
@@ -125,8 +131,21 @@ You should always get your locks settled the way you want before committing to m
 
 The virtual environment is stored in .venv, and if in doubt, you can safely remove the whole directory and resync it.
 
+### Unit testing
 
-
+Edit the ```run_tests.py``` file to select python versions to test on.  Then do
+```bash
+uv run run_tests.py
+```
+This will run `tests/test.py` on all of those python versions and report results.
+The uv environment makes this drastically easier and faster than using conda envs, and made the code much shorter. 
+Alternatively just:
+```
+uv run tests/test.py --python 3.14
+```
+You can modify the unit tests in tests/test.py as your code develops.  Presently it just tests that the job runs and exists cleanly. 
+The tests will be run by gitlab and github automatically when pushing to the master branch (possibly some others) and the status will show on your repo page in actions or such.
+see .gitlab-ci.yml and .github directory to track down the configurations for these automated jobs.  
 
 
 ---

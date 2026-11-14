@@ -67,6 +67,7 @@ you can run that "app" with the uv command shown there.
   - Facilitates easy import syntax (hoisting) for single-class-per-file project layouts. (directories for namespaces)
 - Includes overrides.txt, and custom helper devsync and devrun scripts to run your dependencies
      from your local filesystem for development, overriding the remote repo sources.
+- Includes uv-based unit test framework, working out of the box for local, gitlab, or github testing on multiple python versions in one go.
 - Sets up scm versioning, with initial version tag. 
   - Tagging a commit (ex: ```git tag v1.2.3``` ) will set its installed version in python/uv environment
   - However, you shouldn't use version constraints for source-build requirements anyway.
