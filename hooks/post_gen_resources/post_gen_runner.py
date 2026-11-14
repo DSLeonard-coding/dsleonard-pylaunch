@@ -52,9 +52,6 @@ disclaimers = []
 # Developer WARNING:  Windows gitbash shell won't take single quotes inside a command
 # Therefore we should always use single quotes on the outside and double quotes inside.
 
-debug = False  # verbose output
-
-
 def main():
     global main_proj_dir
     main_proj_dir = os.getcwd()
@@ -78,9 +75,10 @@ def main():
     cc_data = json.loads(r'{{ cookiecutter | jsonify | replace("\n", "") }}')
 
     # merge configs with user defaults, silence status output:
+    saved_thrsh=qx.get_verbosity_thresholds
     qx.verbosity_thresholds(verbose_thrsh=qx.PRIORITY)
     cc_rc_merge.merge_rc_from_json(cc_data, rc_path=rc_path)
-    qx.verbosity_thresholds(verbose_thrsh=qx_verbosity)
+    qx.verbosity_thresholds(saved_thrsh)
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     summary.append(f"     [ {timestamp} Requirements locked in uv.lock. ]")
