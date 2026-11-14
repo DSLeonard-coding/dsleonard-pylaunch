@@ -28,18 +28,30 @@ def local_deps_banner():
     print(f"{red}  Unset _use_local_deps in ~/.cookiecutterrc and retest before publishing.{off}")
     print(f"{red}{bar}{off}\n")
 
+def ignore_scaffolding(cwd):
+    """Keep post_gen_resources out of git unless we're debugging."""
+    if keep_scaffolding:
+        return
+    gitignore = Path(cwd) / ".gitignore"
+    entry = "post_gen_resources/"
+    existing = gitignore.read_text().splitlines() if gitignore.exists() else []
+    if entry not in existing:
+        with gitignore.open("a") as f:
+            f.write(("\n" if existing and existing[-1] != "" else "") + entry + "\n")
+
 def cleanup(cwd, venv_dir):
     if keep_scaffolding:
-        print(f"Debug: leaving {resource_dir} and its .venv in place.")
+        print("Debug: leaving post_gen_resources and its .venv in place.")
         return
-    try:
-        os.chdir(cwd)
-        shutil.rmtree(Path(venv_dir))
-        os.chdir(cwd)
-        shutil.rmtree(Path("post_gen_resources"))
-    except Exception:
-        # If cleanup fails don't be too loud about it.
-        pass
+    os.chdir(cwd)
+    for target in (Path(venv_dir), Path("post_gen_resources")):
+        try:
+            shutil.rmtree(target)
+        except FileNotFoundError:
+            pass
+        except Exception as e:
+            print(f"Cleanup: could not remove {target}: {e}")
+
 
 def main():
     print("Running post generation script...")
@@ -61,6 +73,7 @@ def main():
         print(f"Error occurred in post-project environment setup {e}")
         sys.exit(1)
 
+    ignore_scaffolding(cwd)
     resource_dir_path = Path(resource_dir)
     os.chdir(resource_dir_path)
     try:
