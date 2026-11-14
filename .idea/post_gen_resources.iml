@@ -4,6 +4,7 @@
     <content url="file://$MODULE_DIR$/hooks/post_gen_resources">
       <excludeFolder url="file://$MODULE_DIR$/hooks/post_gen_resources/.venv" />
     </content>
+    <orderEntry type="jdk" jdkName="hooks/post_gen_resources/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
