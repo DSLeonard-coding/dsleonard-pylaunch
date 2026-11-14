@@ -26,6 +26,8 @@ import json
 
 # post_gen_project.by implementation by Douglas S. Leonard, Copyright 2024.  MIT license.
 import sys
+import os
+os.environ.pop("VIRTUAL_ENV", None) #scrub bootstrapper .venv to avoid warnings
 
 # Initialize the Git repository and push it to GitLab
 repo_name = "{{ cookiecutter.__repo_slug }}"
@@ -260,10 +262,6 @@ def initialize_git_with_remote(uv_bin, host, repo_namespace, repo_name, overwrit
 project_path = os.getcwd()
 print(f"\n🚀 New repo created at: {project_path}")
 
-qx_verbosity = qx.INFO
-if debug:
-    qx_verbosity = qx.DEBUG
-    qx.verbosity_thresholds(verbose_thrsh=qx_verbosity)
 
 try:
     cwd = os.getcwd()
