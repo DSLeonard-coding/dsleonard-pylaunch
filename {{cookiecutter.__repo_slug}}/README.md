@@ -148,6 +148,43 @@ The tests will be run by gitlab and github automatically when pushing to the mas
 see .gitlab-ci.yml and .github directory to track down the configurations for these automated jobs.  
 
 
+### File Contents Overview
+
+- **`pyproject.toml`**
+  This defines the python package and dependencies for uv distribution and installation. You can edit it manually or with uv.
+- **`uv.lock`**
+  The dependency lock file. Update it with `uv sync --upgrade --refresh`, test, and commit it to deliver version-locked, predictable commits.
+- **`src/`**
+  Your code lives here. Every subfolder is a "package".
+- **`src/{{cookiecutter.pkg_name}}/`**
+  This is your initial primary package.
+- **`src/{{cookiecutter.pkg_name}}/__init__.py`**
+  This is the code that runs when your package is imported. The included version is automated so you don't need to edit it.
+- **`tests/`**
+  Contains tests of your program or libraries.
+- **`tests/test.py`**
+  An initial test script to run your program and check its exit code.
+- **`run_tests.py`**
+  Edit to run your tests over multiple python versions.
+- **`devsync.sh`**
+  Applies your local development dependencies and overrides from `overrides.txt` to the `.venv`.
+- **`devrun.sh`**
+  Runs a target in the uv venv using the applied overrides without resyncing (`uv run --no-sync`).
+- **`build.sh`**
+  Manually runs `scripts/run_inits.py`.
+- **`scripts/run_inits.py`**
+  Runs all `__init__.py` to generate `.pyi` files used by editor/IDE code comprehension.
+- **`sync_hook/setup.py`**
+  A fake-project dependency that waits for uv to finish installs, and runs `run_inits.py` automatically.
+- **`.gitlab-ci.yml`**
+  Primary launch configuration for gitlab job automations run on committing.
+- **`ci/`**
+  Contains the job configurations for individual gitlab workflows.
+- **`.github/workflows/*.yml`**
+  Workflow instructions for github job automation.
+- **`.github/scripts/`**
+  The real shared job scripts for github and gitlab, not configs.
+
 ---
 This project was made and launched using the [dsleonard-pylauch](https://github.com/DSLeonard-coding/dsleonard-pylaunch.git) cookie cutter.  To launch your own just do:
 ```bash
