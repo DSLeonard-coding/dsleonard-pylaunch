@@ -1,4 +1,5 @@
 #DSL original needs
+requirements.txt
 src/**/_version.py
 .*.kate-swp
 *.orig
