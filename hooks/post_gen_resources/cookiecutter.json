@@ -4,7 +4,7 @@
   "description": "Test project",
   "license": "All Rights Reserved",
   "install_command_entry_point": true,
-  "minimum python_version to support (low for libraries, high for apps)": "3.10",
+  "python_version": "3.10",
   "overwrite_repo": "no",
   "auto_push_new_repo": true,
   "create_wiki_page": true,
@@ -23,6 +23,8 @@
     "project_name": "Project name, ex: my-project for README title, pyproject.toml, etc",
     "project_pkg": "Package name for python `import my_package` : Enter to accept project-derived default:",
     "repo_slug": "git_name as in github.com/mynamespace/git_name ` : Enter to accept project-derived default:",
+    "python_version": "minimum python_version to support (low for libraries, high for apps):",
+
     "repo": "Repo host, no 'http://' (ex: github.com)",
   	"author_name":  "Name used in copyright, PyPi, git, etc",
   	"author_email":  "E-mail, Used in PyPi, git, etc, cannot be empty",
