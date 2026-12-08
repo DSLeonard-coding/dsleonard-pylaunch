@@ -156,9 +156,9 @@ see .gitlab-ci.yml and .github directory to track down the configurations for th
   The dependency lock file. Update it with `uv sync --upgrade --refresh`, test, and commit it to deliver version-locked, predictable commits.
 - **`src/`**
   Your code lives here. Every subfolder is a "package".
-- **`src/{{cookiecutter.pkg_name}}/`**
+- **`src/{{cookiecutter.project_pkg}}/`**
   This is your initial primary package.
-- **`src/{{cookiecutter.pkg_name}}/__init__.py`**
+- **`src/{{cookiecutter.project_pkg}}/__init__.py`**
   This is the code that runs when your package is imported. The included version is automated so you don't need to edit it.
 - **`tests/`**
   Contains tests of your program or libraries.
